@@ -1,7 +1,14 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AgentResponse } from './AgentResponse';
 import { PartialResponse } from './LiveResponse';
+
+// AgentResponse loads the renderer on first use, which can take over 10 seconds on a
+// slow CI machine. Load it here so that time does not count against the first test.
+beforeAll(async () => {
+  Reflect.set(globalThis, Symbol.for('openui.devtools.autoMount'), true);
+  await import('./OpenUIResponse');
+}, 60000);
 
 beforeEach(() => {
   vi.stubGlobal(
