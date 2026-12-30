@@ -205,7 +205,7 @@ function ReviewForm({
       </Field>
       <Field
         label="Response under review"
-        help="Paste an existing, redacted answer; Studio will not execute the case."
+        help="Paste an existing, redacted answer; Handlatch will not execute the case."
       >
         <textarea
           rows={6}

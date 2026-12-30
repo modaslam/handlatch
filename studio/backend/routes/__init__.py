@@ -1,1 +1,1 @@
-"""Feature-specific Studio HTTP routes."""
+"""Feature-specific Handlatch HTTP routes."""

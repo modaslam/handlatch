@@ -147,7 +147,7 @@ function RunDetails({
       </div>
       {confirm && (
         <div className="form-message form-warning">
-          Delete this stored prompt, response and event record? This cannot be undone in Studio.
+          Delete this stored prompt, response and event record? This cannot be undone in Handlatch.
           <div className="provider-actions">
             <button
               className="button secondary"

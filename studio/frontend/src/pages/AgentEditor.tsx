@@ -125,7 +125,7 @@ function ConfigForm({
         </FormSection>
         <FormSection
           title="Response presentation"
-          description="Studio only. Markdown remains the default."
+          description="Handlatch only. Markdown remains the default."
         >
           <Field label="Response format">
             <select {...register('response_format')}>
@@ -137,7 +137,7 @@ function ConfigForm({
         </FormSection>
         <FormSection
           title="Execution limits"
-          description="Studio runs are text-only and stop after 60 seconds at most. The command line uses all of these limits."
+          description="Handlatch runs are text-only and stop after 60 seconds at most. The command line uses all of these limits."
         >
           {limits.map((field) => (
             <Field label={field.label} key={field.key}>

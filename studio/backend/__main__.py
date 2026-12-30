@@ -1,4 +1,4 @@
-"""Start the single-workspace Studio on loopback only."""
+"""Start the single-workspace Handlatch on loopback only."""
 
 import argparse
 

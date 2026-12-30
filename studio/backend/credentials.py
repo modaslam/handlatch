@@ -13,7 +13,7 @@ from .management import ManagementError, bounded
 from .models import CredentialEdit, Providers, ProviderStatus
 
 Provider = Literal["openai", "claude"]
-# Studio hides saved keys wherever they appear in text, so a short word cannot be one.
+# Handlatch hides saved keys wherever they appear in text, so a short word cannot be one.
 MIN_KEY_LENGTH = 16
 KEYS: dict[Provider, str] = {"openai": "OPENAI_API_KEY", "claude": "ANTHROPIC_API_KEY"}
 

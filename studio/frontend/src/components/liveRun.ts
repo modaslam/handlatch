@@ -4,7 +4,7 @@ import { getLiveProgress, type RunRecord } from '../api/client';
 
 export type LiveSurface = 'conversation' | 'collaboration';
 
-// Studio runs one live request at a time, so every view shares its progress.
+// Handlatch runs one live request at a time, so every view shares its progress.
 export const LIVE_KEY = ['live-progress'] as const;
 const POLL_MS = 350;
 const SETTLE_MS = 3000;

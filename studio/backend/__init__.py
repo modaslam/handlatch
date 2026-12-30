@@ -1,1 +1,1 @@
-"""Studio HTTP boundary; no runtime dependencies on this package."""
+"""Handlatch HTTP boundary; no runtime dependencies on this package."""

@@ -10,7 +10,7 @@ STUDIO_KEY_OVERRIDES = {key: f"STUDIO_USE_PROJECT_{key}" for key in PROVIDER_KEY
 
 
 def provider_secrets(env: Mapping[str, str]) -> tuple[str, ...]:
-    """Redact inherited keys even when Studio uses a project override."""
+    """Redact inherited keys even when Handlatch uses a project override."""
     return tuple(
         dict.fromkeys(
             value
@@ -22,7 +22,7 @@ def provider_secrets(env: Mapping[str, str]) -> tuple[str, ...]:
 
 
 def environment(root: Path, exported: Mapping[str, str] | None = None) -> dict[str, str]:
-    """Read project values, honoring explicitly selected Studio credential overrides."""
+    """Read project values, honoring explicitly selected Handlatch credential overrides."""
     from .config import DEFAULTS
 
     allowed = (
@@ -68,7 +68,7 @@ def environment(root: Path, exported: Mapping[str, str] | None = None) -> dict[s
         effective.pop(marker, None)
         if marker in values:
             if values[marker] != "1":
-                raise ValueError("Invalid Studio credential setting")
+                raise ValueError("Invalid Handlatch credential setting")
             effective[marker] = "1"
             if key in values:
                 effective[key] = values[key]

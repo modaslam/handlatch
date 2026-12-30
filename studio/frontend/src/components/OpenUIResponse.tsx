@@ -36,7 +36,7 @@ export function OpenUIResponse({
   onDraft?: (draft: string) => void;
 }) {
   const parser = useMemo(() => createStreamingParser(schema, openuiChatLibrary.root), []);
-  // Native syntax only; Studio does not support Cloud script envelopes or tools.
+  // Native syntax only; Handlatch does not support Cloud script envelopes or tools.
   const parsed = useMemo(() => {
     if (/^\]\]>openui:/m.test(response)) return null;
     try {

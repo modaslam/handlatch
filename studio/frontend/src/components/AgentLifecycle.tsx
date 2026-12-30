@@ -14,7 +14,7 @@ const messages: Record<Action, string> = {
   duplicate:
     'Create a separate agent using the saved instructions, registered toolset and editable configuration. New paths and scope are generated; associated data is not copied.',
   delete:
-    'Permanently remove the four scaffold files from this workspace. The agent will no longer be runnable, and external references to its scaffold may break. This cannot be undone in Studio.',
+    'Permanently remove the four scaffold files from this workspace. The agent will no longer be runnable, and external references to its scaffold may break. This cannot be undone in Handlatch.',
 };
 
 export function AgentLifecycle({

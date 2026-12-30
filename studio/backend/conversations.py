@@ -256,7 +256,7 @@ class Conversations:
             model_started = round((time.monotonic() - started) * 1000, 2)
             activity = playground.begin(notebook.agent, ident)
         try:
-            # Other Studio pages stay usable while the provider responds.
+            # Other Handlatch pages stay usable while the provider responds.
             outcome, response, usage = (
                 playground.live.execute(prepared, messages, run.run_id, "conversation", ident)
                 if request.stream

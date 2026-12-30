@@ -4,7 +4,6 @@ import {
   ChartNoAxesCombined,
   Building2,
   BookOpen,
-  Box,
   ClipboardCheck,
   History,
   MessageSquare,
@@ -26,6 +25,7 @@ import { CreateAgentPage } from './pages/CreateAgent';
 import { Overview } from './pages/Overview';
 import { KnowledgePage } from './pages/Knowledge';
 import { EvaluationsPage } from './pages/Evaluations';
+import { BrandMark } from './components/BrandMark';
 import { Loading } from './components/ui';
 import { ProvidersPage } from './pages/Providers';
 import { ReadinessPage } from './pages/Readiness';
@@ -68,7 +68,7 @@ function pageTitle(path: string) {
   const link = groups
     .flatMap((group) => group.links)
     .find(({ to }) => path === to || (to !== '/' && path.startsWith(`${to}/`)));
-  return link ? `${link.label} · Agent Studio` : 'Agent Studio';
+  return link ? `${link.label} · Handlatch` : 'Handlatch';
 }
 
 const ConversationsPage = lazy(() =>
@@ -116,9 +116,9 @@ export function App() {
           Skip to content
         </button>
         <aside className="sidebar">
-          <Link to="/" className="brand" aria-label="Agent Studio home">
-            <Box size={20} strokeWidth={1.75} aria-hidden="true" />
-            <strong>Agent Studio</strong>
+          <Link to="/" className="brand" aria-label="Handlatch home">
+            <BrandMark size={20} />
+            <strong>Handlatch</strong>
           </Link>
           <nav aria-label="Main navigation">
             {groups.map((group) => (

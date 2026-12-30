@@ -1,6 +1,6 @@
 # Verification status
 
-Last updated: 2026-12-23. This page lists what has been tested and what has not.
+Last updated: 2026-12-23. This page lists what has been tested and what has not. Handlatch was called Agent Studio until 2026-12-30, so these records use the old name.
 
 | Area | Status |
 | --- | --- |

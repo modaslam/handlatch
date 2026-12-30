@@ -278,7 +278,7 @@ export function AnalyticsPage() {
       <div className="page-heading">
         <div>
           <h1>Analytics</h1>
-          <p>Compare model usage, end-to-end run duration, and estimated cost across Studio.</p>
+          <p>Compare model usage, end-to-end run duration, and estimated cost across Handlatch.</p>
         </div>
         <button
           type="button"

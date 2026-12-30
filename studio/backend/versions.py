@@ -1,4 +1,4 @@
-"""Revision-bound snapshots of the Studio-editable parts of a project agent."""
+"""Revision-bound snapshots of the Handlatch-editable parts of a project agent."""
 
 import secrets
 import sqlite3
@@ -164,7 +164,7 @@ class AgentVersions:
             pending.after.config,
         ) or actual.instructions not in (pending.before.instructions, pending.after.instructions):
             raise ManagementError(
-                "Agent files changed outside Studio during a version save. Review the files locally.",
+                "Agent files changed outside Handlatch during a version save. Review the files locally.",
                 409,
             )
         manifest_path, config_path, prompt_path = paths(self.root, name)

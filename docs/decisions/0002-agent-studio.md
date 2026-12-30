@@ -1,6 +1,6 @@
 # ADR 0002: Optional, local Agent Studio
 
-Status: extended in Phase 17.2 (2026-11-29).
+Status: extended in Phase 17.2 (2026-11-29). Agent Studio was renamed Handlatch on 2026-12-30; this record keeps the name used at the time.
 
 Phase 11 uses a separate gitignored SQLite database for agent-scoped conversation notebooks. Explicit copies of saved terminal runs survive source history expiration and deletion. Revision checks protect modifications, and archived notebooks can be restored. Phase 11.1 reuses this store and the Playground text-only execution helper: explicit sends rebuild role-separated messages from completed turns and use the current agent plan, with fresh paid consent, no tool calls, and bounded context. A revision-bound interrupted marker is persisted before dispatch, then replaced by the terminal result. This avoids automatic replay after process loss and requires no schema migration or provider state. The synchronous send shares the edit/run locks; streaming and cancellation remain future chat improvements. Playground history remains independent.
 

@@ -15,15 +15,15 @@ const variables = {
 function keyDescription(status: ProviderStatus) {
   if (status.provider === 'demo') return 'Run scripted examples without a model provider.';
   if (status.source === 'exported') {
-    return 'Studio uses a key from your system settings. Save a key here to use it in Studio instead.';
+    return 'Handlatch uses a key from your system settings. Save a key here to use it in Handlatch instead.';
   }
   if (status.use_project_key) {
     return status.configured
-      ? 'Studio uses the key saved here.'
-      : 'The key was removed from Studio. Add a key here or restore the system key.';
+      ? 'Handlatch uses the key saved here.'
+      : 'The key was removed from Handlatch. Add a key here or restore the system key.';
   }
   return status.source === 'dotenv'
-    ? 'Studio uses the key saved here.'
+    ? 'Handlatch uses the key saved here.'
     : 'Add an API key to configure this provider.';
 }
 
@@ -112,7 +112,7 @@ function ProviderCard({
           </div>
           {removing && hasKey && (
             <div className="form-message form-warning" role="alert">
-              Remove this key from Studio? To revoke it, use your provider's account settings.
+              Remove this key from Handlatch? To revoke it, use your provider's account settings.
               <div className="provider-actions">
                 <button
                   className="button secondary"
@@ -174,9 +174,9 @@ export function ProvidersPage() {
       ]);
       setMessage({
         text: useEnvironment
-          ? 'Studio will use the system key when available.'
+          ? 'Handlatch will use the system key when available.'
           : credential === null
-            ? 'Key removed from Studio.'
+            ? 'Key removed from Handlatch.'
             : 'Local key saved.',
         error: false,
       });

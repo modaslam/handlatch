@@ -1,1 +1,1 @@
-"""Optional Studio HTTP regression tests."""
+"""Optional Handlatch HTTP regression tests."""

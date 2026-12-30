@@ -1,4 +1,4 @@
-"""Offline verification of local model discovery and explicit Studio tests."""
+"""Offline verification of local model discovery and explicit Handlatch tests."""
 
 from unittest.mock import ANY, patch
 

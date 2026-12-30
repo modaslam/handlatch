@@ -63,9 +63,9 @@ export function Pricing({
       <summary>Model pricing</summary>
       <div className="analytics-pricing-body">
         <p className="form-description">
-          Studio uses bundled standard rates when available. Enter custom rates in USD per million
-          tokens. The selected rate applies to all matching runs. Estimates exclude discounts, other
-          charges, and local compute costs.
+          Handlatch uses bundled standard rates when available. Enter custom rates in USD per
+          million tokens. The selected rate applies to all matching runs. Estimates exclude
+          discounts, other charges, and local compute costs.
         </p>
         <p className="form-description">
           Bundled rates checked <time dateTime={pricingCheckedOn}>{pricingCheckedOn}</time>.
