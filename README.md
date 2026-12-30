@@ -21,6 +21,10 @@ To try it, follow the [Handlatch guide](studio/README.md).
 - **A project starter.** Shared instructions, reusable skills, reviewed knowledge, and task handoffs for Codex, Claude Code, or another configured harness. Add your own application code, tools, and tests.
 - **A command-line runtime.** A small agent loop for OpenAI, Claude, and Ollama, with optional tools. It **does not ask before each paid request**: running it with a paid provider sends requests straight away, within the limits you configure. See [runtime setup](runtime/README.md), including the controls needed before production use.
 
+![Diagram of how Handlatch and the command line reach AI models. Handlatch checks your approval and monthly limit before a paid request to OpenAI or Claude. The command line runs an agent loop that can call tools, and it has no approval step. Both use the same agent definitions and can use local models through Ollama.](docs/images/handlatch-overview.svg)
+
+*Handlatch (left) and the command line (right) share the same agent definitions. Only Handlatch asks before a paid request.*
+
 ## Set up and release Handlatch
 
 See [Handlatch developer setup](studio/README.md#development) for dependency installation, the two-terminal development server, and verification commands.
