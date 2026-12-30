@@ -191,10 +191,10 @@ describe('Providers', () => {
     expect(replace).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Remove key' }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }));
-    await screen.findByText('Key removed from Studio.');
+    await screen.findByText('Key removed from Handlatch.');
     expect(saveCredential).toHaveBeenCalledWith('openai', initial.revision, null);
     fireEvent.click(screen.getByRole('button', { name: 'Use system key' }));
-    await screen.findByText('Studio will use the system key when available.');
+    await screen.findByText('Handlatch will use the system key when available.');
     expect(saveCredential).toHaveBeenCalledWith('openai', removed.revision, null, true);
   });
 });

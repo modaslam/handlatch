@@ -415,7 +415,7 @@ function apiError(error: unknown, fallback: string): Error {
 async function sessionHeaders(signal?: AbortSignal): Promise<Record<string, string>> {
   const result = await api.GET('/api/v1/session', { signal });
   if (!result.data)
-    throw new Error('Could not establish the local Studio session. Reload this page.');
+    throw new Error('Could not establish the local Handlatch session. Reload this page.');
   return { 'X-Studio-Token': result.data.token };
 }
 
@@ -861,7 +861,8 @@ export async function saveAgentInstructions(
 
 export async function getWorkspace(signal?: AbortSignal): Promise<Workspace> {
   const result = await api.GET('/api/v1/workspace', { signal });
-  if (!result.data) throw new Error('Could not load the workspace. Check that Studio is running.');
+  if (!result.data)
+    throw new Error('Could not load the workspace. Check that Handlatch is running.');
   return result.data;
 }
 

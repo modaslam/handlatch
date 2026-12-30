@@ -1,4 +1,4 @@
-"""Offline Studio quality gates, including OpenAPI and generated client drift."""
+"""Offline Handlatch quality gates, including OpenAPI and generated client drift."""
 
 import json
 import os
@@ -18,13 +18,13 @@ def main() -> int:
     schema = create_app(serve_frontend=False).openapi()
     if schema != json.loads((FRONTEND / "openapi.json").read_text(encoding="utf-8")):
         print(
-            "Studio schema drift: regenerate openapi.json and the TypeScript client.",
+            "Handlatch schema drift: regenerate openapi.json and the TypeScript client.",
             file=sys.stderr,
         )
         return 1
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     if not npm:
-        print("Studio requires Node.js 24 and npm.", file=sys.stderr)
+        print("Handlatch requires Node.js 24 and npm.", file=sys.stderr)
         return 1
     commands = [
         ([sys.executable, "-m", "unittest", "discover", "-s", "studio/tests", "-v"], ROOT),
@@ -40,7 +40,7 @@ def main() -> int:
         cli = FRONTEND / "node_modules/openapi-typescript/bin/cli.js"
         node = shutil.which("node")
         if not node or not cli.is_file():
-            print("Install Studio frontend dependencies with npm ci.", file=sys.stderr)
+            print("Install Handlatch frontend dependencies with npm ci.", file=sys.stderr)
             return 1
         subprocess.run(
             [node, str(cli), "openapi.json", "-o", str(generated)], cwd=FRONTEND, check=True
@@ -49,12 +49,13 @@ def main() -> int:
             encoding="utf-8"
         ):
             print(
-                "Generated Studio API types are stale. Run npm run api:generate.", file=sys.stderr
+                "Generated Handlatch API types are stale. Run npm run api:generate.",
+                file=sys.stderr,
             )
             return 1
     for command, cwd in commands:
         subprocess.run(command, cwd=cwd, check=True)
-    print("Studio checks passed. No model calls were made.")
+    print("Handlatch checks passed. No model calls were made.")
     return 0
 
 
@@ -62,4 +63,4 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (OSError, subprocess.CalledProcessError, ValueError):
-        raise SystemExit("Studio checks failed; see preceding output.") from None
+        raise SystemExit("Handlatch checks failed; see preceding output.") from None

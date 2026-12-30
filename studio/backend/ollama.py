@@ -1,4 +1,4 @@
-"""Studio projection of shared Ollama metadata and standalone tests."""
+"""Handlatch projection of shared Ollama metadata and standalone tests."""
 
 import time
 from collections.abc import Mapping

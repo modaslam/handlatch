@@ -8,7 +8,7 @@ Review trigger: adoption, runtime or harness change
 
 ## Purpose
 
-Provide portable repository context and workflows for an AI-assisted project. It includes a local Agent Studio and a command-line runtime. No business service or production environment is configured.
+Provide portable repository context and workflows for an AI-assisted project. It includes Handlatch, a local web app for creating and testing agents, and a command-line runtime. No business service or production environment is configured.
 
 ## Tooling setup
 
@@ -22,7 +22,7 @@ Python 3.11–3.15. Create a virtual environment and install `requirements-dev.t
 - Windows: replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`.
 
 - Source quality: `.venv/bin/python scripts/quality.py`
-- Studio: `.venv/bin/python -m studio.check`, after the [Studio setup](../studio/README.md#development)
+- Handlatch: `.venv/bin/python -m studio.check`, after the [Handlatch setup](../studio/README.md#development)
 
 ## Application configuration to complete
 

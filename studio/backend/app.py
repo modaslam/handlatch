@@ -112,7 +112,7 @@ from .versions import AgentVersions
 def create_app(root: Path = ROOT, *, serve_frontend: bool = True) -> FastAPI:
     root = root.resolve()
     app = FastAPI(
-        title="Agent Studio", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None
+        title="Handlatch", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     token = secrets.token_urlsafe(32)
@@ -161,14 +161,16 @@ def create_app(root: Path = ROOT, *, serve_frontend: bool = True) -> FastAPI:
             or (mutation and origin not in allowed)
         ):
             raise HTTPException(
-                status_code=403, detail="Studio accepts same-origin local requests only"
+                status_code=403, detail="Handlatch accepts same-origin local requests only"
             )
 
     def require_token(request: Request, *, mutation: bool = False) -> None:
         require_scope(request, mutation=mutation)
         supplied = request.headers.get("x-studio-token", "")
         if not secrets.compare_digest(supplied.encode(), token.encode()):
-            raise HTTPException(status_code=403, detail="Studio session expired; reload this page")
+            raise HTTPException(
+                status_code=403, detail="Handlatch session expired; reload this page"
+            )
 
     @app.middleware("http")
     async def local_boundary(request: Request, call_next):
@@ -1001,7 +1003,7 @@ def create_app(root: Path = ROOT, *, serve_frontend: bool = True) -> FastAPI:
             raise
         except (OSError, ValueError, TypeError, RuntimeError):
             raise HTTPException(
-                status_code=409, detail="Agent files cannot be safely managed in Studio"
+                status_code=409, detail="Agent files cannot be safely managed in Handlatch"
             ) from None
 
     @app.post(
@@ -1040,7 +1042,7 @@ def create_app(root: Path = ROOT, *, serve_frontend: bool = True) -> FastAPI:
         except (OSError, ValueError, RuntimeError, sqlite3.Error):
             raise HTTPException(
                 status_code=409,
-                detail="Agent files cannot be safely edited in Studio; review them locally",
+                detail="Agent files cannot be safely edited in Handlatch; review them locally",
             ) from None
 
     @app.put("/api/v1/agents/{name}/tools", operation_id="saveAgentTools")
@@ -1157,7 +1159,7 @@ def create_app(root: Path = ROOT, *, serve_frontend: bool = True) -> FastAPI:
         @app.get("/", include_in_schema=False)
         def missing_frontend():
             return JSONResponse(
-                {"detail": "Build Studio frontend or start its Vite development server."},
+                {"detail": "Build Handlatch frontend or start its Vite development server."},
                 status_code=503,
             )
 

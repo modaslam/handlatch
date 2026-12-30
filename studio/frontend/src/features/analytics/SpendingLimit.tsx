@@ -54,8 +54,8 @@ export function SpendingLimit() {
         </p>
       )}
       <p className="form-description">
-        Studio refuses a paid request when its maximum cost does not fit in what is left. Only
-        requests sent from Studio count; the command line and other apps do not.
+        Handlatch refuses a paid request when its maximum cost does not fit in what is left. Only
+        requests sent from Handlatch count; the command line and other apps do not.
       </p>
       <form
         className="analytics-price-form"

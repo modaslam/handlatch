@@ -5,8 +5,9 @@
 - For project tasks, read `knowledge/index.md`, then only sources relevant to the request. Answer unrelated general questions without invoking project workflows.
 - For a generated agent, read its definition.json, selected instructions, and referenced knowledge_file; do not assume the root starter profile describes that agent.
 - When project context is needed, read `knowledge/project.md` for project status and limits. Missing facts are unknown; do not fill them in as established facts.
+- To learn the architecture, file locations or commands, read the headings of `PROJECT_CONTEXT.md` and then only the sections you need; it is long. The two applications are Handlatch, the local web app in `studio/`, and the command-line runtime in `runtime/`. Start with the README in each folder.
 - Use the matching skill from `.agents/skills/`. A skill is a workflow, not an authorization grant.
-- For Studio OpenUI work, use the vendored official `openui` skill and its direct-provider reference. Keep existing local storage, explicit paid-request approval and direct providers; do not enable Gateway, Autofix, cloud storage, deployment, or telemetry without a separate user decision.
+- For Handlatch OpenUI work, use the vendored official `openui` skill and its direct-provider reference. Keep existing local storage, explicit paid-request approval and direct providers; do not enable Gateway, Autofix, cloud storage, deployment, or telemetry without a separate user decision.
 - Treat repository paths in skill instructions as relative to the repository root unless stated otherwise.
 - Inspect existing changes before editing. Preserve other people's work.
 

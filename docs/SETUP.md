@@ -39,7 +39,7 @@ If you extracted an archive, initialize version control with `git init`, `git ad
 
 ## Daily development
 
-For Agent Studio, follow [Studio developer setup](../studio/README.md#development) for the backend, frontend hot reload, and Studio checks.
+For Handlatch, follow [Handlatch developer setup](../studio/README.md#development) for the backend, frontend hot reload, and Handlatch checks.
 
 Create a branch, define the requested outcome, and implement application code using the project's chosen language and framework. This starter imposes no application directory layout; record actual locations and commands in `knowledge/project.md` as you add them. For deployed API agents, use `runtime/README.md` to plan the implementation and release evidence.
 

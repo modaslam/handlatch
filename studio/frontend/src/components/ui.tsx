@@ -54,7 +54,7 @@ export function ErrorPanel({ onRetry, message }: { onRetry: () => void; message:
       <AlertCircle size={24} aria-hidden="true" />
       <div>
         <strong>{message}</strong>
-        <p>Keep the local Studio backend running and retry.</p>
+        <p>Keep the local Handlatch backend running and retry.</p>
       </div>
       <button type="button" className="button secondary" onClick={onRetry}>
         <RefreshCw size={15} /> Retry

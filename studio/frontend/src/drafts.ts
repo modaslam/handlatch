@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 
-/** Unsent text, kept in memory while Studio is open and never stored on disk. */
+/** Unsent text, kept in memory while Handlatch is open and never stored on disk. */
 export const DraftsContext = createContext(new Map<string, string>());
 
 export function useDraft(key: string, initial = '') {

@@ -5,7 +5,7 @@ export const nodeWidth = 166;
 export const nodeHeight = 78;
 export const canvasPadding = 20;
 
-// Match the coordinate bounds in the Studio API contract.
+// Match the coordinate bounds in the Handlatch API contract.
 export function boundPosition(x: number, y: number): WorkflowPosition {
   return {
     x: Math.min(704, Math.max(0, Math.round(x))),

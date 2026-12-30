@@ -1,6 +1,6 @@
-# Build and publish Agent Studio
+# Build and publish Handlatch
 
-This guide is for maintainers packaging Studio from a Git checkout. To run a downloaded release, use `RELEASE_CANDIDATE.md` inside the ZIP for installation and launch instructions.
+This guide is for maintainers packaging Handlatch from a Git checkout. To run a downloaded release, use `RELEASE_CANDIDATE.md` inside the ZIP for installation and launch instructions.
 
 ## Set up
 
@@ -13,7 +13,7 @@ node --version
 npm.cmd --version
 ```
 
-The release script installs the locked JavaScript dependencies in a temporary build folder. It creates a separate Python virtual environment to verify the extracted ZIP. Allow network access to the configured npm and Python package registries. See [repository setup](SETUP.md) and [Studio setup](../studio/README.md#start-locally).
+The release script installs the locked JavaScript dependencies in a temporary build folder. It creates a separate Python virtual environment to verify the extracted ZIP. Allow network access to the configured npm and Python package registries. See [repository setup](SETUP.md) and [Handlatch setup](../studio/README.md#start-locally).
 
 GitHub CLI and repository release permissions are required for publishing. Sign in with the account that has access to the destination repository:
 
@@ -32,7 +32,7 @@ python scripts/release.py package
 
 The default command requires a clean checkout. To package an exact committed snapshot, use `python scripts/release.py package --ref COMMIT`. The working tree can contain edits when using `--ref` because the build uses only the selected commit.
 
-The command prints the verified ZIP path. Keep the ZIP, its `.zip.sha256` checksum, and its `.json` verification record together in `artifacts/`. The script checks the archive and launches the extracted Studio build before writing those files.
+The command prints the verified ZIP path. Keep the ZIP, its `.zip.sha256` checksum, and its `.json` verification record together in `artifacts/`. The script checks the archive and launches the extracted Handlatch build before writing those files.
 
 ## Check and publish
 
@@ -41,7 +41,7 @@ Push the packaged commit to the repository’s default branch. Wait for **Check 
 Set the path to the ZIP printed by the package command and the destination repository. The values below show the format:
 
 ```powershell
-$candidate = 'artifacts/agent-studio-0.8.0-rc-9c412f5cad42.zip'
+$candidate = 'artifacts/handlatch-0.8.0-rc-9c412f5cad42.zip'
 $repository = 'OWNER/REPOSITORY'
 python scripts/release.py publish $candidate --repo $repository
 ```
@@ -52,4 +52,4 @@ This checks the candidate and CI status. When it reports that the candidate is r
 python scripts/release.py publish $candidate --repo $repository --yes
 ```
 
-The command creates the version tag at the packaged commit and uploads the ZIP and checksum to GitHub Releases. See [release verification](VERIFICATION.md#studio-release-verification) for results already recorded for Studio.
+The command creates the version tag at the packaged commit and uploads the ZIP and checksum to GitHub Releases. See [release verification](VERIFICATION.md#studio-release-verification) for results already recorded for Handlatch.

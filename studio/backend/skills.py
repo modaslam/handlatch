@@ -1,4 +1,4 @@
-"""Read project skills and keep Studio-authored Markdown in local workspace state."""
+"""Read project skills and keep Handlatch-authored Markdown in local workspace state."""
 
 from pathlib import Path
 from typing import Literal
@@ -73,7 +73,7 @@ def save(root: Path, edit: SkillEdit) -> SkillEntry:
     reject_credentials(f"{name}\n{edit.text}", environment(root))
     existing = skill_paths(root).get(name)
     if existing and existing[1].source == "project":
-        raise ManagementError("Choose a different name for the Studio skill", 409)
+        raise ManagementError("Choose a different name for the Handlatch skill", 409)
     path = local_path(root, name)
     content = edit.text.encode("utf-8")
     if existing:
@@ -85,6 +85,6 @@ def save(root: Path, edit: SkillEdit) -> SkillEntry:
         if edit.revision is not None:
             raise ManagementError("Skill changed; reopen it before saving", 409)
         if local_count(root) >= SKILL_CAPACITY:
-            raise ManagementError("The Studio skill library is full", 409)
+            raise ManagementError("The Handlatch skill library is full", 409)
         apply_initialization({path: content})
     return read(root, name)

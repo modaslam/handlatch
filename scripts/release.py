@@ -1,4 +1,4 @@
-"""Build and publish a versioned Agent Studio release."""
+"""Build and publish a versioned Handlatch release."""
 
 import argparse
 import hashlib
@@ -35,12 +35,12 @@ def version(root: Path) -> str:
         "version"
     ]
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", value):
-        raise ValueError("Studio requires a numeric major.minor.patch release version")
+        raise ValueError("Handlatch requires a numeric major.minor.patch release version")
     return value
 
 
 def stamp(commit: str, release: str) -> str:
-    return f"agent-studio-{release}-rc-{commit[:12]}"
+    return f"handlatch-{release}-rc-{commit[:12]}"
 
 
 def smoke(root: Path, env: dict[str, str]) -> None:
@@ -72,7 +72,7 @@ def smoke(root: Path, env: dict[str, str]) -> None:
         try:
             for _ in range(100):
                 if server.poll() is not None:
-                    raise ValueError("Packaged Studio exited during startup")
+                    raise ValueError("Packaged Handlatch exited during startup")
                 try:
                     with urlopen(f"{base}/api/v1/health", timeout=2) as response:
                         if json.load(response)["status"] == "OK":
@@ -80,12 +80,12 @@ def smoke(root: Path, env: dict[str, str]) -> None:
                 except URLError:
                     time.sleep(0.1)
             else:
-                raise ValueError("Packaged Studio did not become ready")
+                raise ValueError("Packaged Handlatch did not become ready")
             with urlopen(base, timeout=5) as response:
                 html = response.read().decode()
             asset = re.search(r'src="(/assets/[^"]+\.js)"', html)
             if asset is None:
-                raise ValueError("Packaged Studio did not serve its frontend")
+                raise ValueError("Packaged Handlatch did not serve its frontend")
             with urlopen(base + asset[1], timeout=5) as response:
                 if not response.read():
                     raise ValueError("Packaged JavaScript is empty")
@@ -144,7 +144,7 @@ def package(ref: str | None) -> None:
                 bundle.write(path, f"{label}/{relative.as_posix()}")
             bundle.writestr(
                 f"{label}/RELEASE_CANDIDATE.md",
-                f"""# Agent Studio {release}
+                f"""# Handlatch {release}
 
 Source commit: `{commit}`.
 
@@ -238,9 +238,9 @@ def publish(candidate: Path, repo: str, yes: bool) -> None:
             "--target",
             commit,
             "--title",
-            f"Agent Studio {release}",
+            f"Handlatch {release}",
             "--notes",
-            f"Verified Studio release built from commit {commit}.",
+            f"Verified Handlatch release built from commit {commit}.",
         ],
         cwd=ROOT,
         check=True,

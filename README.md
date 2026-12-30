@@ -1,36 +1,44 @@
-# Agent Project Starter
+# Handlatch
 
 **A local workspace for AI agents that asks before it spends your money.**
 
-Agent Studio is a browser app that runs on your own computer. Use it to create agents, try them in a playground, hold conversations, hand work between roles, and review the results. It supports OpenAI, Claude, and local models through Ollama, and an offline demo works without an API key.
+Handlatch is a browser app that runs on your own computer. Use it to create agents, try them in a playground, hold conversations, hand work between roles, and review the results. It supports OpenAI, Claude, and local models through Ollama, and an offline demo works without an API key.
 
-![A finished offline demo run in the Studio Playground](docs/images/studio-playground.png)
+![A finished offline demo run in the Handlatch Playground](docs/images/studio-playground.png)
 
-- You approve paid requests and see the price first. Studio sends a paid model request only after you approve it, and shows the most it can cost. In a conversation or collaboration you can instead allow five sends at a time, and revoke that whenever you like.
-- You can set a monthly limit. Studio refuses a paid request whose maximum cost does not fit in what is left. The limit covers requests sent from Studio, not the command line.
-- Your work stays on your machine. Studio needs no account and has no cloud storage. Conversations, notes, and run history are saved locally. When you use OpenAI or Claude, your prompt and the agent's instructions go to that provider.
-- Nothing is retried behind your back. Studio marks an interrupted request as interrupted and leaves the decision to send again with you.
+- You approve paid requests and see the price first. Handlatch sends a paid model request only after you approve it, and shows the most it can cost. In a conversation or collaboration you can instead allow five sends at a time, and revoke that whenever you like.
+- You can set a monthly limit. Handlatch refuses a paid request whose maximum cost does not fit in what is left. The limit covers requests sent from Handlatch, not the command line.
+- Your work stays on your machine. Handlatch needs no account and has no cloud storage. Conversations, notes, and run history are saved locally. When you use OpenAI or Claude, your prompt and the agent's instructions go to that provider.
+- Nothing is retried behind your back. Handlatch marks an interrupted request as interrupted and leaves the decision to send again with you.
 - You review changes first. Workspace imports show what they will add before anything is written, and earlier agent versions can be compared and restored.
 
-Agents in Studio are text-only, and you run each step of a collaboration yourself. Studio is built for one person on one computer, not for hosting or unattended automation.
+Agents in Handlatch are text-only, and you run each step of a collaboration yourself. Handlatch is built for one person on one computer, not for hosting or unattended automation.
 
-To try it, follow the [Studio guide](studio/README.md).
+To try it, follow the [Handlatch guide](studio/README.md).
 
 ## What else is in this repository
 
 - **A project starter.** Shared instructions, reusable skills, reviewed knowledge, and task handoffs for Codex, Claude Code, or another configured harness. Add your own application code, tools, and tests.
 - **A command-line runtime.** A small agent loop for OpenAI, Claude, and Ollama, with optional tools. It **does not ask before each paid request**: running it with a paid provider sends requests straight away, within the limits you configure. See [runtime setup](runtime/README.md), including the controls needed before production use.
 
-## Create your project
+## Set up and release Handlatch
 
-1. On the starter's GitHub page, select **Use this template → Create a new repository**. Give the new project its own name.
+See [Handlatch developer setup](studio/README.md#development) for dependency installation, the two-terminal development server, and verification commands.
+
+See the [Handlatch release guide](docs/RELEASE.md) for the tools, setup, and commands to package and publish a versioned release.
+
+Use the [local Handlatch UI](studio/README.md) for workspace overview, agent creation, configuration/instructions editing and lifecycle management, provider credential management and explicit model discovery, readiness checks, persistent multi-turn text conversations, single-turn text Playground, local knowledge notes with keyword and corpus-context vector retrieval, read-only configuration and execution diagrams, manual evaluation reviews, and persistent local run history, monitoring and archival with configurable retention and JSON portability. It has a separate locked dependency set. Live inference requests require explicit approval; the CLI remains available.
+
+## Create your own project from this template
+
+1. On [this repository's GitHub page](https://github.com/modaslam/handlatch), select **Use this template → Create a new repository**. Give the new project its own name.
 2. Clone the new repository and open its root folder in your editor. If you downloaded a ZIP, extract it and follow the Git instructions in [setup](docs/SETUP.md).
 3. Follow [developer setup](docs/SETUP.md) to create a Python virtual environment, install the hash-locked tooling, and run the initial checks. Commands are provided for macOS, Linux, and Windows.
 4. Fill in [knowledge/project.md](knowledge/project.md): your goal, stack, code locations, commands, owners, environments, and access boundaries. Keep unknown or unconfigured items explicit.
 5. Start your chosen harness at the repository root. Ask it to inspect the current instructions and skills, then describe the project you want to build. Verify discovery using [native testing](docs/NATIVE_TESTING.md).
 6. Add application code and tests using your chosen language/framework. Keep project instructions, knowledge, and the [context guide](PROJECT_CONTEXT.md) aligned with the actual implementation.
 
-To publish this starter itself on GitHub, follow the [publication checklist](docs/GITHUB.md). Creating a repository from the template gives each project an independent history. Later changes to the starter do not automatically update existing projects.
+To publish this template itself on GitHub, follow the [publication checklist](docs/GITHUB.md). Creating a repository from the template gives each project an independent history. Later changes to the starter do not automatically update existing projects.
 
 ## Initialize and diagnose
 
@@ -72,11 +80,12 @@ The included `investigate-service` and `update-knowledge` skills are examples. T
 
 | Your goal | Guide |
 | --- | --- |
+| Use or develop Handlatch | [Handlatch guide](studio/README.md) |
 | Set up or work on a project | [Developer setup and daily workflow](docs/SETUP.md) |
 | Change skills, tooling, or adapters | [Contributing](CONTRIBUTING.md) |
 | Understand the full structure | [Project context](PROJECT_CONTEXT.md) |
 | Check harness compatibility | [Compatibility](docs/COMPATIBILITY.md) and [native testing](docs/NATIVE_TESTING.md) |
-| Publish the starter on GitHub | [GitHub readiness](docs/GITHUB.md) |
+| Publish this template on GitHub | [GitHub readiness](docs/GITHUB.md) |
 
 ## Continue in another conversation
 
@@ -98,7 +107,8 @@ Python 3.11–3.15 is the configured tooling range. [requirements-dev.txt](requi
 | `docs/decisions/` | Accepted architecture decisions | On relevant changes |
 | `work/` | Reviewable tasks and session handoffs | Explicitly selected task |
 | `evals/` | Behavioral cases and human-scored run records | During evaluation |
-| `runtime/` | Runtime contracts and release requirements | When building an API agent |
+| `studio/` | Handlatch, the local web app | When using or changing the app |
+| `runtime/` | Command-line agent runtime and production requirements | When building an API agent |
 | `scripts/` | Offline synchronization and checks | Explicit execution |
 | `tests/` | Maintenance-tool regression tests | `check` / CI |
 
@@ -117,11 +127,3 @@ Official conventions and design reasoning: `docs/SOURCES.md`. Licensed under [MI
 ## Optional answer evaluation
 
 Use the separate [LLM judge](evals/LLM_JUDGE.md) to assess supplied answers against case criteria and evidence. The default scripted demo makes no API calls and returns REVIEW. Live OpenAI/Claude judging requires explicit configuration, an exported provider key and --allow-paid; it does not replace deterministic checks or human acceptance.
-
-## Optional Agent Studio
-
-See [Studio developer setup](studio/README.md#development) for dependency installation, the two-terminal development server, and verification commands.
-
-See the [Studio release guide](docs/RELEASE.md) for the tools, setup, and commands to package and publish a versioned release.
-
-Use the [local Studio UI](studio/README.md) for workspace overview, agent creation, configuration/instructions editing and lifecycle management, provider credential management and explicit model discovery, readiness checks, persistent multi-turn text conversations, single-turn text Playground, local knowledge notes with keyword and corpus-context vector retrieval, read-only configuration and execution diagrams, manual evaluation reviews, and persistent local run history, monitoring and archival with configurable retention and JSON portability. It has a separate locked dependency set. Live inference requests require explicit approval; the CLI remains available.

@@ -1,4 +1,4 @@
-"""Export portable Studio assets and validate a reviewed import plan."""
+"""Export portable Handlatch assets and validate a reviewed import plan."""
 
 import json
 import secrets
@@ -222,10 +222,10 @@ class Bundles:
         for name in selection.skills:
             entry = skills.read(self.root, name)
             if entry.source != "studio":
-                raise ManagementError("Only local Studio skills can be exported")
+                raise ManagementError("Only local Handlatch skills can be exported")
             skills.validate_text(entry.text)
             if len(entry.text) > SKILL_TEXT_LIMIT:
-                raise ManagementError("A selected skill exceeds the Studio editing limit")
+                raise ManagementError("A selected skill exceeds the Handlatch editing limit")
             portable_skills.append(PortableSkill(name=entry.name, text=entry.text))
         result = WorkspaceBundle(
             version=1,

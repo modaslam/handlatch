@@ -36,7 +36,7 @@ def bounded(path: Path, limit: int = 65536) -> bytes:
     with path.open("rb") as file:
         data = file.read(limit + 1)
     if len(data) > limit:
-        raise ManagementError("File exceeds Studio editing limit", 409)
+        raise ManagementError("File exceeds Handlatch editing limit", 409)
     return data
 
 
@@ -154,7 +154,7 @@ def snapshot(root: Path, name: str) -> tuple[AgentEditor, dict[str, Any], bytes,
         prompt_bytes = bounded(prompt_path, 131072)
         text = prompt_bytes.decode("utf-8")
         if len(text) > 32768:
-            raise ManagementError("Instructions exceed Studio editing limit", 409)
+            raise ManagementError("Instructions exceed Handlatch editing limit", 409)
         reject_credentials(text, env)
         prompt_revision = revision(manifest, prompt_bytes)
     declaration = json.loads(manifest)
@@ -208,7 +208,7 @@ def atomic_replace(path: Path, content: bytes, expected: bytes) -> None:
             or any(parent.is_symlink() for parent in path.parents)
             or bounded(path, 131072) != expected
         ):
-            raise ManagementError("File changed outside Studio; reload before saving", 409)
+            raise ManagementError("File changed outside Handlatch; reload before saving", 409)
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -220,7 +220,7 @@ def config_content(root: Path, name: str, raw: dict[str, Any], editable: Editabl
     validate_settings(updated, name)
     content = (json.dumps(updated, indent=2, allow_nan=False) + "\n").encode("utf-8")
     if len(content) > 65536:
-        raise ManagementError("Configuration exceeds Studio editing limit")
+        raise ManagementError("Configuration exceeds Handlatch editing limit")
     return content
 
 
@@ -230,5 +230,5 @@ def instructions_content(root: Path, instructions: str) -> bytes:
     reject_credentials(instructions, environment(root))
     content = instructions.encode("utf-8")
     if len(content) > 131072:
-        raise ManagementError("Instructions exceed Studio editing limit")
+        raise ManagementError("Instructions exceed Handlatch editing limit")
     return content

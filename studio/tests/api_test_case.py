@@ -1,4 +1,4 @@
-"""Shared ASGI fixture for offline Studio API tests."""
+"""Shared ASGI fixture for offline Handlatch API tests."""
 
 import asyncio
 import shutil

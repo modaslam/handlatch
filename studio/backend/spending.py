@@ -34,7 +34,7 @@ RATES: dict[str, dict[str, dict[str, float]]] = json.loads(
 REQUEST_TOKENS = 500
 MESSAGE_TOKENS = 16
 
-# The provider refused these requests, or Studio never sent them.
+# The provider refused these requests, or Handlatch never sent them.
 UNBILLED = {
     "CONTEXT_LIMIT",
     ErrorCode.AUTHENTICATION.value,

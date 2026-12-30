@@ -179,7 +179,7 @@ export function CreateAgentPage() {
         ) : (
           <FormSection
             title="Review your new agent"
-            description="Studio will create five new files. Existing agents and files are never overwritten."
+            description="Handlatch will create five new files. Existing agents and files are never overwritten."
           >
             <div className="form-wide">
               <dl className="review-details">

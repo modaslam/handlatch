@@ -315,7 +315,7 @@ class Collaborations:
             model_started = round((time.monotonic() - started) * 1000, 2)
             activity = playground.begin(member.agent, ident)
         try:
-            # Other Studio pages stay usable while the provider responds.
+            # Other Handlatch pages stay usable while the provider responds.
             outcome, response, usage = (
                 playground.live.execute(
                     prepared, messages, run.run_id, "collaboration", ident, request.member

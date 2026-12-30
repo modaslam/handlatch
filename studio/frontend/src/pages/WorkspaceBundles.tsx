@@ -476,7 +476,7 @@ export function WorkspaceBundlesPage() {
       <div className="page-heading">
         <div>
           <h1>Import &amp; export</h1>
-          <p>Move agents, knowledge, skills, teams, and workflows between Studio workspaces.</p>
+          <p>Move agents, knowledge, skills, teams, and workflows between Handlatch workspaces.</p>
         </div>
       </div>
       <ImportBundle />
