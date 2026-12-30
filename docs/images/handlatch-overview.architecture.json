@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Handlatch and its command-line runtime",
+    "output": "artifacts/architecture/handlatch-overview.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "git@github.com:modaslam/handlatch.git",
+      "link_mode": "local-only",
+      "revision": "1e92427b926cb78c86a666325e15bafaaf5bf805"
+    }
+  },
+  "components": [
+    {
+      "id": "you",
+      "type": "external",
+      "icon": "person",
+      "label": "You",
+      "sublabel": "one person, one computer",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 5,
+          "end_line": 15
+        }
+      ],
+      "pos": [
+        390,
+        40
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Handlatch web app",
+      "sublabel": "React, in your browser",
+      "sources": [
+        {
+          "path": "studio/frontend/src/App.tsx",
+          "line": 62,
+          "end_line": 72
+        }
+      ],
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Handlatch API",
+      "sublabel": "FastAPI on 127.0.0.1:8765",
+      "sources": [
+        {
+          "path": "studio/backend/__main__.py",
+          "line": 10,
+          "end_line": 18
+        },
+        {
+          "path": "studio/backend/app.py",
+          "line": 166,
+          "end_line": 192
+        }
+      ],
+      "pos": [
+        40,
+        170
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "Paid-request check",
+      "sublabel": "approval + monthly limit",
+      "sources": [
+        {
+          "path": "studio/backend/playground.py",
+          "line": 324,
+          "end_line": 346
+        },
+        {
+          "path": "studio/backend/spending.py",
+          "line": 178,
+          "end_line": 215
+        }
+      ],
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "Text run",
+      "sublabel": "no tools",
+      "sources": [
+        {
+          "path": "studio/backend/streaming.py",
+          "line": 92,
+          "end_line": 172
+        },
+        {
+          "path": "studio/backend/playground.py",
+          "line": 390,
+          "end_line": 414
+        }
+      ],
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": "Local state",
+      "sublabel": ".agent-state (SQLite, JSON)",
+      "sources": [
+        {
+          "path": "studio/backend/history.py",
+          "line": 20
+        },
+        {
+          "path": "studio/backend/conversations.py",
+          "line": 36
+        }
+      ],
+      "pos": [
+        390,
+        300
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "defs",
+      "type": "database",
+      "label": "Agent definitions",
+      "sublabel": "runtime/agents",
+      "sources": [
+        {
+          "path": "runtime/definitions.py",
+          "line": 118,
+          "end_line": 149
+        },
+        {
+          "path": "studio/backend/service.py",
+          "line": 74,
+          "end_line": 94
+        }
+      ],
+      "pos": [
+        390,
+        170
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "Command line",
+      "sublabel": "python -m runtime",
+      "sources": [
+        {
+          "path": "runtime/__main__.py",
+          "line": 110,
+          "end_line": 170
+        }
+      ],
+      "pos": [
+        740,
+        170
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "backend",
+      "label": "Agent loop",
+      "sublabel": "limits on rounds, calls, time",
+      "sources": [
+        {
+          "path": "runtime/agent.py",
+          "line": 58,
+          "end_line": 249
+        }
+      ],
+      "pos": [
+        740,
+        430
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Registered tools",
+      "sublabel": "arguments checked first",
+      "sources": [
+        {
+          "path": "runtime/tools.py",
+          "line": 26,
+          "end_line": 57
+        }
+      ],
+      "pos": [
+        740,
+        560
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "paid",
+      "type": "cloud",
+      "label": "OpenAI and Claude",
+      "sublabel": "paid model APIs",
+      "sources": [
+        {
+          "path": "runtime/providers.py",
+          "line": 96,
+          "end_line": 195
+        },
+        {
+          "path": "studio/backend/streaming.py",
+          "line": 151,
+          "end_line": 172
+        }
+      ],
+      "pos": [
+        390,
+        430
+      ],
+      "size": [
+        210,
+        68
+      ]
+    },
+    {
+      "id": "ollama",
+      "type": "external",
+      "label": "Ollama",
+      "sublabel": "local models, free",
+      "sources": [
+        {
+          "path": "runtime/ollama.py",
+          "line": 143,
+          "end_line": 205
+        }
+      ],
+      "pos": [
+        390,
+        560
+      ],
+      "size": [
+        210,
+        68
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "you-ui",
+      "from": "you",
+      "to": "ui",
+      "label": "browser",
+      "variant": "emphasis"
+    },
+    {
+      "id": "you-cli",
+      "from": "you",
+      "to": "cli",
+      "label": "terminal"
+    },
+    {
+      "id": "ui-api",
+      "from": "ui",
+      "to": "api",
+      "label": "HTTP + token",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-guard",
+      "from": "api",
+      "to": "guard",
+      "label": "start run",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guard-runner",
+      "from": "guard",
+      "to": "runner",
+      "label": "if allowed",
+      "variant": "security"
+    },
+    {
+      "id": "guard-state",
+      "from": "guard",
+      "to": "state",
+      "label": "hold max cost"
+    },
+    {
+      "id": "api-state",
+      "from": "api",
+      "to": "state",
+      "label": "save work"
+    },
+    {
+      "id": "api-defs",
+      "from": "api",
+      "to": "defs",
+      "label": "read, edit"
+    },
+    {
+      "id": "runner-paid",
+      "from": "runner",
+      "to": "paid",
+      "label": "prompt",
+      "variant": "emphasis"
+    },
+    {
+      "id": "runner-ollama",
+      "from": "runner",
+      "to": "ollama",
+      "label": "prompt"
+    },
+    {
+      "id": "cli-defs",
+      "from": "cli",
+      "to": "defs",
+      "label": "load agent"
+    },
+    {
+      "id": "cli-loop",
+      "from": "cli",
+      "to": "loop",
+      "label": "run"
+    },
+    {
+      "id": "loop-tools",
+      "from": "loop",
+      "to": "tools",
+      "label": "tool calls"
+    },
+    {
+      "id": "loop-paid",
+      "from": "loop",
+      "to": "paid",
+      "label": "no approval step"
+    },
+    {
+      "id": "loop-ollama",
+      "from": "loop",
+      "to": "ollama",
+      "label": "prompt"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Where money can be spent",
+      "items": [
+        "Handlatch sends a paid request only after you approve it and it fits any monthly limit",
+        "Conversations and collaborations can instead allow several paid sends in advance",
+        "The command line sends paid requests straight away"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What stays local",
+      "items": [
+        "The API listens only on this computer",
+        "Conversations, history, notes and spending are saved in .agent-state",
+        "The built-in demo runs without any model"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "How coding agents learn the project",
+      "items": [
+        "AGENTS.md holds the shared rules; CLAUDE.md imports it",
+        "knowledge/index.md points to facts and guides",
+        ".agents/skills holds procedures, copied to .claude/skills"
+      ]
+    }
+  ]
+}

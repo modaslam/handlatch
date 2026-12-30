@@ -102,6 +102,7 @@ This map covers the starter and the command-line runtime. See the [Handlatch lay
 | [pyrightconfig.json](pyrightconfig.json) | Project-level type checks and import paths. |
 | [requirements-dev.in](requirements-dev.in) | Reviewed exact development dependency pins. |
 | [scripts/quality.py](scripts/quality.py) | Non-mutating quality-check command. |
+| [docs/images/handlatch-overview.architecture.json](docs/images/handlatch-overview.architecture.json) | Source of the README architecture diagram, with the code lines behind each part. When the architecture changes, edit it and export the SVG beside it again with the `archify` skill, which is not included here. |
 | [runtime/tools.py](runtime/tools.py) | Explicit tools with independent validation and execution callbacks. |
 | [runtime/definitions.py](runtime/definitions.py) | Named agent definitions and explicit registration. |
 | [runtime/agents/__init__.py](runtime/agents/__init__.py) | Application example package. |
